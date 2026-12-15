@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-6493
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.factoringactivities.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-6493")
+  (:iri-base "https://itonami.cloud/ns/factoring-activities#")
+
+  (class :factoring-activities/ReceivableIntake
+    (:extends [:kotoba/Resource])
+    (:implements [:factoring-activities/DomainGovernedArtifact])
+    (:primary-key :factoring-activities/entityId)
+    (:required [:factoring-activities/entityId :factoring-activities/invoiceNumber :factoring-activities/sellerId :factoring-activities/debtorId :factoring-activities/faceValue :factoring-activities/discountRate :factoring-activities/intakeTimestamp])
+    (:invariant "All cash advances and reserve settlements must receive explicit governor approval before execution.")
+    (:meaning "governor"))
+
+  (class :factoring-activities/InvoiceVerification
+    (:extends [:kotoba/Resource])
+    (:implements [:factoring-activities/DomainGovernedArtifact])
+    (:primary-key :factoring-activities/entityId)
+    (:required [:factoring-activities/entityId :factoring-activities/verificationId :factoring-activities/authenticityScore :factoring-activities/duplicatePledgeFlag :factoring-activities/kycStatus :factoring-activities/verifiedAt :factoring-activities/verificationMethod])
+    (:invariant "A receivable transitions strictly through intake → verification → underwriting → advance → collection → settlement with no backward transiti")
+    (:meaning "state-machine"))
+
+  (class :factoring-activities/UnderwritingAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:factoring-activities/DomainGovernedArtifact])
+    (:primary-key :factoring-activities/entityId)
+    (:required [:factoring-activities/entityId :factoring-activities/assessmentId :factoring-activities/creditScore :factoring-activities/riskTier :factoring-activities/approvedAdvanceAmount :factoring-activities/assessedAt :factoring-activities/governorDecision])
+    (:invariant "No invoice may have more than one active cash advance; duplicate pledge detection must block advancement.")
+    (:meaning "invariant"))
+
+  (class :factoring-activities/CashAdvance
+    (:extends [:kotoba/Resource])
+    (:implements [:factoring-activities/DomainGovernedArtifact])
+    (:primary-key :factoring-activities/entityId)
+    (:required [:factoring-activities/entityId :factoring-activities/advanceId :factoring-activities/advanceAmount :factoring-activities/disbursedAt :factoring-activities/settlementStatus :factoring-activities/reserveHeld :factoring-activities/swiftReference])
+    (:invariant "Every reserve settlement must produce a cryptographically verifiable audit ledger hash entry.")
+    (:meaning "audit"))
+
+  (class :factoring-activities/CollectionRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:factoring-activities/DomainGovernedArtifact])
+    (:primary-key :factoring-activities/entityId)
+    (:required [:factoring-activities/entityId :factoring-activities/collectionId :factoring-activities/collectedAmount :factoring-activities/collectedAt :factoring-activities/paymentMethod :factoring-activities/partialPayment :factoring-activities/daysPastDue])
+    (:invariant "All factoring operations must be classified under ISIC Rev.5 class 6493 and must not be conflated with 6495 (other credit granting).")
+    (:meaning "taxonomy"))
+
+  (class :factoring-activities/ReserveSettlement
+    (:extends [:kotoba/Resource])
+    (:implements [:factoring-activities/DomainGovernedArtifact])
+    (:primary-key :factoring-activities/entityId)
+    (:required [:factoring-activities/entityId :factoring-activities/settlementId :factoring-activities/reserveAmount :factoring-activities/settledAt :factoring-activities/settlementType :factoring-activities/governorApproval :factoring-activities/auditLedgerHash])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Governed reserve settlement record releasing or applying held reserves after receivable maturity."))
+
+  (relation :factoring-activities/receivableHasVerification
+    (:from :factoring-activities/ReceivableIntake)
+    (:to :factoring-activities/InvoiceVerification)
+    (:foreign-key :factoring-activities/entityId))
+
+  (relation :factoring-activities/receivableHasUnderwriting
+    (:from :factoring-activities/ReceivableIntake)
+    (:to :factoring-activities/UnderwritingAssessment)
+    (:foreign-key :factoring-activities/entityId))
+
+  (relation :factoring-activities/underwritingEnablesAdvance
+    (:from :factoring-activities/UnderwritingAssessment)
+    (:to :factoring-activities/CashAdvance)
+    (:foreign-key :factoring-activities/entityId))
+
+  (relation :factoring-activities/receivableHasCollection
+    (:from :factoring-activities/ReceivableIntake)
+    (:to :factoring-activities/CollectionRecord)
+    (:foreign-key :factoring-activities/entityId))
+
+  (relation :factoring-activities/cashAdvanceTriggersSettlement
+    (:from :factoring-activities/CashAdvance)
+    (:to :factoring-activities/ReserveSettlement)
+    (:foreign-key :factoring-activities/entityId))
+
+  (action :factoring-activities/submit-receivable-intake
+    (:target :factoring-activities/ReceivableIntake)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new receivable intake record when a seller submits an invoice for factoring."))
+
+  (action :factoring-activities/run-invoice-verification
+    (:target :factoring-activities/InvoiceVerification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Execute automated invoice authenticity, duplicate-pledge, and KYC verification pipeline."))
+
+  (action :factoring-activities/approve-underwriting
+    (:target :factoring-activities/UnderwritingAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record the governor-approved underwriting decision for a receivable."))
+
+  (action :factoring-activities/disburse-cash-advance
+    (:target :factoring-activities/CashAdvance)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Execute a governed cash advance disbursement to the seller against an approved receivable."))
+
+  (action :factoring-activities/record-collection
+    (:target :factoring-activities/CollectionRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log a payment collected from the debtor against a purchased receivable."))
+
+  (action :factoring-activities/execute-reserve-settlement
+    (:target :factoring-activities/ReserveSettlement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Settle held reserves after receivable maturity with governor approval and audit ledger entry."))
+
+)

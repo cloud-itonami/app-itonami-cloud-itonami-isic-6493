@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-649-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic6493",
+  "ontologySha256": "68489d1624253661c77a49c1a4a9491c18ec70eee40513988c3738279395cea4",
+  "ontologyMetadataSha256": "a278a6c3f57ad3b55b28c96ff687bdb47e3386980256e0b1befc837080787683",
+  "sdkTreeSha256": "6bb9cf68a41a58bb8ea0ee2e0175b135e10b53a0ffab5434c3954d1d2f9e90ae",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "0d8d0bbff049817c8eaa99b0138c41da574e43988adc491ac84d3a2154dac79d"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "35f5a3c0e839b7a4bccd54a0dfe7709a653562d9b37dfc9b7ff7f1d27af07539"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "c6269648889b37c0d2cbe7fc1af2250ffd0a511243c261be51229ebef64ec692"
+    },
+    {
+      "path": "sdk/ontology/actions/approveUnderwriting.ts",
+      "sha256": "e08dfbe5a70e7a89f10d2b0e63e2c07c36e983666bdac535c3769947c1ac1ba5"
+    },
+    {
+      "path": "sdk/ontology/actions/disburseCashAdvance.ts",
+      "sha256": "49588d7e78d67c668f3f7a45a0cc1ade5c7bc9d5e61a18f7e16287e2bbe231b3"
+    },
+    {
+      "path": "sdk/ontology/actions/executeReserveSettlement.ts",
+      "sha256": "ddafbbb326bdff36f65c7175bff69e7fd8ae0f590feddae611735b2203bd5443"
+    },
+    {
+      "path": "sdk/ontology/actions/recordCollection.ts",
+      "sha256": "a49acce432ca6b91ac679550c602ea22af147e605ca8bb5d4fefe91a0f8886fd"
+    },
+    {
+      "path": "sdk/ontology/actions/runInvoiceVerification.ts",
+      "sha256": "f002b35959de8ed04c3dad440e686b36cb39329624eaf657ed9c26c8e0e5bedc"
+    },
+    {
+      "path": "sdk/ontology/actions/submitReceivableIntake.ts",
+      "sha256": "2676b8357acedbec98e6938c89bbf9a0afd850be099c4389e09b1b093508d876"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "c86fb37808c86f901e0b363a513251b7ce7cc731054f720eeece461987b62091"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "002c9f6fba415b3ac8c9a4d006a9c923968247dc7ca9b29820ffc0e4d874f9cf"
+    },
+    {
+      "path": "sdk/ontology/objects/CashAdvance.ts",
+      "sha256": "a24f5a596a2a739780b27f488bc89867fa89dbd39fc0c7b18e587a6ba501497b"
+    },
+    {
+      "path": "sdk/ontology/objects/CollectionRecord.ts",
+      "sha256": "179c8ca7889304820b059203905c6466aa22067c16a35dc90044a70ed0ec1fdc"
+    },
+    {
+      "path": "sdk/ontology/objects/InvoiceVerification.ts",
+      "sha256": "ced8f26f62331e330c552a76483785245ba70a124947f0ee87cdadce1ac4b1d0"
+    },
+    {
+      "path": "sdk/ontology/objects/ReceivableIntake.ts",
+      "sha256": "3e39dbbd8a481cfac4f076e87d85c8a7e369c45c81bfce6c8255160bd15d652f"
+    },
+    {
+      "path": "sdk/ontology/objects/ReserveSettlement.ts",
+      "sha256": "a312d986faf364abb636947e526b35c18eba06b7b0068321f4ec3f5228a4197e"
+    },
+    {
+      "path": "sdk/ontology/objects/UnderwritingAssessment.ts",
+      "sha256": "bf105c45f895a74731e66ebc233c62fa3ffdcc097e5371c4924d29da68664aec"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
