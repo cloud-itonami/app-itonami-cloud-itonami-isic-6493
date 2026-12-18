@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-6493" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-649-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.factoringactivities" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic6493" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic6493" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Factoring Activities Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Governed ontology for ISIC Rev.5 class 6493 factoring operations covering receivable intake, invoice verification, underwriting, cash advances, collections, and reserve settlements." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/factoring-activities-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-6493 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-6493: cloud-itonami-isic-6493" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic6493ToRepositoryAnchor",
+    "fromObject": "Isic6493SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic6493ToCanonicalParent",
+    "fromObject": "Isic6493SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 14 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-6493-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "ReceivableIntake": "entityId",
-  "InvoiceVerification": "entityId",
-  "UnderwritingAssessment": "entityId",
-  "CashAdvance": "entityId",
-  "CollectionRecord": "entityId",
-  "ReserveSettlement": "entityId"
+  "Isic6493SchemeEntry": "schemeEntryId",
+  "Isic6493ConceptNode": "conceptNodeId",
+  "Isic6493CrosswalkEdge": "crosswalkEdgeId",
+  "Isic6493Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "submit-receivable-intake": {
-    "objectType": "ReceivableIntake",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic6493SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "run-invoice-verification": {
-    "objectType": "InvoiceVerification",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic6493ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "approve-underwriting": {
-    "objectType": "UnderwritingAssessment",
-    "primaryKey": "entityId"
-  },
-  "disburse-cash-advance": {
-    "objectType": "CashAdvance",
-    "primaryKey": "entityId"
-  },
-  "record-collection": {
-    "objectType": "CollectionRecord",
-    "primaryKey": "entityId"
-  },
-  "execute-reserve-settlement": {
-    "objectType": "ReserveSettlement",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic6493CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { UnderwritingAssessment } from './UnderwritingAssessment.js';
-import type { ReserveSettlement } from './ReserveSettlement.js';
+import type { Isic6493ConceptNode } from './Isic6493ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CashAdvance {
+export namespace Isic6493CrosswalkEdge {
   export type PropertyKeys =
-    | 'advanceAmount'
-    | 'advanceId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'disbursedAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'reserveHeld'
-    | 'settlementStatus'
-    | 'swiftReference'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly reserveSettlements: ReserveSettlement.ObjectSet;
-    readonly underwritingAssessment: $SingleLinkAccessor<UnderwritingAssessment>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic6493ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdvanceAmount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly advanceAmount: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AdvanceId'
+     *   display name: 'ConceptNodeId'
      */
-    readonly advanceId: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,21 +58,15 @@ export namespace CashAdvance {
     /**
      *   property status: active
      *
-     *   display name: 'DisbursedAt'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly disbursedAt: $PropType['timestamp'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -89,21 +82,33 @@ export namespace CashAdvance {
     /**
      *   property status: active
      *
-     *   display name: 'ReserveHeld'
+     *   display name: 'MappingRelation'
      */
-    readonly reserveHeld: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SettlementStatus'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly settlementStatus: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SwiftReference'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly swiftReference: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace CashAdvance {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CashAdvance, CashAdvance.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6493CrosswalkEdge, Isic6493CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CashAdvance.Props = keyof CashAdvance.Props,
-  > = $Osdk.Instance<CashAdvance, OPTIONS, K>;
+    K extends keyof Isic6493CrosswalkEdge.Props = keyof Isic6493CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic6493CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CashAdvance.Props = keyof CashAdvance.Props,
+    K extends keyof Isic6493CrosswalkEdge.Props = keyof Isic6493CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CashAdvance extends $ObjectTypeDefinition {
+export interface Isic6493CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CashAdvance';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic6493CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CashAdvance.ObjectSet;
-    props: CashAdvance.Props;
-    linksType: CashAdvance.Links;
-    strictProps: CashAdvance.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CashAdvance';
-    description: 'A governed cash advance disbursed to the seller against a purchased receivable.';
-    displayName: 'Cash Advance';
+    objectSet: Isic6493CrosswalkEdge.ObjectSet;
+    props: Isic6493CrosswalkEdge.Props;
+    linksType: Isic6493CrosswalkEdge.Links;
+    strictProps: Isic6493CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic6493CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-6493 concepts to external registries.';
+    displayName: 'ISIC-6493 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +160,30 @@ export interface CashAdvance extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      reserveSettlements: $ObjectMetadata.Link<ReserveSettlement, true>;
-      underwritingAssessment: $ObjectMetadata.Link<UnderwritingAssessment, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic6493ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AdvanceAmount'
+       *   display name: 'CanonicalTargetId'
        */
-      advanceAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AdvanceId'
+       *   display name: 'ConceptNodeId'
        */
-      advanceId: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,21 +193,15 @@ export interface CashAdvance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DisbursedAt'
+       *   display name: 'CrosswalkEdgeId'
        */
-      disbursedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,21 +217,33 @@ export interface CashAdvance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReserveHeld'
+       *   display name: 'MappingRelation'
        */
-      reserveHeld: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SettlementStatus'
+       *   display name: 'OntologyVerificationState'
        */
-      settlementStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SwiftReference'
+       *   display name: 'RepositoryAnchorId'
        */
-      swiftReference: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface CashAdvance extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CashAdvance';
+    rid: 'ri.Isic6493CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CashAdvance = {
+export const Isic6493CrosswalkEdge = {
   type: 'object',
-  apiName: 'CashAdvance',
+  apiName: 'Isic6493CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CashAdvance',
+    rid: 'ri.Isic6493CrosswalkEdge',
   },
-} satisfies CashAdvance & { internalDoNotUseMetadata: { rid: string } } as CashAdvance;
+} satisfies Isic6493CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic6493CrosswalkEdge;

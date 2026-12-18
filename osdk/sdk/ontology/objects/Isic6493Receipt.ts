@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CashAdvance } from './CashAdvance.js';
+import type { Isic6493SchemeEntry } from './Isic6493SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ReserveSettlement {
+export namespace Isic6493Receipt {
   export type PropertyKeys =
-    | 'auditLedgerHash'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorApproval'
-    | 'reserveAmount'
-    | 'settledAt'
-    | 'settlementId'
-    | 'settlementType'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly cashAdvance: $SingleLinkAccessor<CashAdvance>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic6493SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AuditLedgerHash'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly auditLedgerHash: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,12 +58,6 @@ export namespace ReserveSettlement {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -75,33 +70,39 @@ export namespace ReserveSettlement {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorApproval'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governorApproval: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReserveAmount'
+     *   display name: 'ReceiptId'
      */
-    readonly reserveAmount: $PropType['double'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SettledAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly settledAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SettlementId'
+     *   display name: 'RootCid'
      */
-    readonly settlementId: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SettlementType'
+     *   display name: 'SchemeEntryId'
      */
-    readonly settlementType: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace ReserveSettlement {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ReserveSettlement, ReserveSettlement.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6493Receipt, Isic6493Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ReserveSettlement.Props = keyof ReserveSettlement.Props,
-  > = $Osdk.Instance<ReserveSettlement, OPTIONS, K>;
+    K extends keyof Isic6493Receipt.Props = keyof Isic6493Receipt.Props,
+  > = $Osdk.Instance<Isic6493Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ReserveSettlement.Props = keyof ReserveSettlement.Props,
+    K extends keyof Isic6493Receipt.Props = keyof Isic6493Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ReserveSettlement extends $ObjectTypeDefinition {
+export interface Isic6493Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ReserveSettlement';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic6493Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ReserveSettlement.ObjectSet;
-    props: ReserveSettlement.Props;
-    linksType: ReserveSettlement.Links;
-    strictProps: ReserveSettlement.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ReserveSettlement';
-    description: 'Governed reserve settlement record releasing or applying held reserves after receivable maturity.';
-    displayName: 'Reserve Settlement';
+    objectSet: Isic6493Receipt.ObjectSet;
+    props: Isic6493Receipt.Props;
+    linksType: Isic6493Receipt.Links;
+    strictProps: Isic6493Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic6493Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-6493.';
+    displayName: 'ISIC-6493 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,24 @@ export interface ReserveSettlement extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      cashAdvance: $ObjectMetadata.Link<CashAdvance, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic6493SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AuditLedgerHash'
+       *   display name: 'CanonicalTargetId'
        */
-      auditLedgerHash: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,12 +193,6 @@ export interface ReserveSettlement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -204,33 +205,39 @@ export interface ReserveSettlement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorApproval'
+       *   display name: 'OntologyVerificationState'
        */
-      governorApproval: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReserveAmount'
+       *   display name: 'ReceiptId'
        */
-      reserveAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SettledAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      settledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SettlementId'
+       *   display name: 'RootCid'
        */
-      settlementId: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SettlementType'
+       *   display name: 'SchemeEntryId'
        */
-      settlementType: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface ReserveSettlement extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ReserveSettlement';
+    rid: 'ri.Isic6493Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ReserveSettlement = {
+export const Isic6493Receipt = {
   type: 'object',
-  apiName: 'ReserveSettlement',
+  apiName: 'Isic6493Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ReserveSettlement',
+    rid: 'ri.Isic6493Receipt',
   },
-} satisfies ReserveSettlement & { internalDoNotUseMetadata: { rid: string } } as ReserveSettlement;
+} satisfies Isic6493Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic6493Receipt;
